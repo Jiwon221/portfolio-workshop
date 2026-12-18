@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="설계의 트레이드오프를 이해하고 근거 있게 선택하는 백엔드 개발자 포트폴리오">
+  <title>백엔드 개발자 포트폴리오</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="#intro" class="logo">Portfolio<span>.</span></a>
+      <nav>
+        <a href="#intro" data-link="intro">소개</a>
+        <a href="#projects" data-link="projects">프로젝트</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="intro" class="section intro">
+      <div class="glow glow-1"></div>
+      <div class="glow glow-2"></div>
+      <div class="container">
+        <p class="eyebrow reveal"><span class="dot"></span> Backend Developer</p>
+        <h1 class="reveal">
+          기능 구현을 넘어,<br>
+          <em>근거 있는 선택</em>을 합니다.
+        </h1>
+        <p class="intro-text reveal">
+          안녕하세요. 저는 기능을 구현하는 데서 그치지 않고,
+          설계의 트레이드오프를 이해하고 근거 있게 선택하는 것을 추구하는
+          백엔드 개발자입니다.
+        </p>
+        <div class="reveal">
+          <a href="#projects" class="btn">프로젝트 보러가기 <span class="arrow">↓</span></a>
+        </div>
+      </div>
+      <a href="#projects" class="scroll-hint" aria-label="프로젝트 섹션으로 이동">Scroll</a>
+    </section>
+
+    <section id="projects" class="section projects">
+      <div class="container">
+        <p class="eyebrow reveal">Projects</p>
+        <h2 class="section-title reveal">만들고, 부딪히고, 개선한 경험</h2>
+
+        <article class="card reveal">
+          <header class="card-header">
+            <div>
+              <span class="tag-type">부트캠프 팀 프로젝트</span>
+              <h3>공연 예매 서비스 구축</h3>
+            </div>
+            <span class="role">
+              <small>My Role</small>
+              팀원 · 회원/인증 백엔드 개발
+            </span>
+          </header>
+
+          <p class="card-desc">
+            외부 API를 통해 공연 정보를 받아와 공연 회차를 등록하고,
+            예매할 수 있도록 구현한 서비스입니다.
+          </p>
+
+          <ul class="chips" aria-label="핵심 키워드">
+            <li>JWT</li>
+            <li>Access / Refresh Token</li>
+            <li>로그아웃 처리</li>
+            <li>Redis + TTL (개선 방향)</li>
+          </ul>
+
+          <ol class="flow">
+            <li class="step">
+              <span class="step-label">01 · 성과</span>
+              <p>
+                Access/Refresh Token 기반 <strong>JWT 인증</strong>을 구현하고,
+                Refresh Token을 서버 메모리에 저장해
+                <strong>로그아웃 시 서버에서 재발급을 막을 수 있도록</strong> 했습니다.
+              </p>
+            </li>
+            <li class="step">
+              <span class="step-label">02 · 트러블 슈팅</span>
+              <div class="ps">
+                <div>
+                  <b>문제</b>
+                  <p>로그아웃 후에도 Access Token이 만료 전까지 유효했습니다.</p>
+                </div>
+                <div>
+                  <b>해결</b>
+                  <p>
+                    Access Token 만료 시간을 짧게 두고 Refresh Token을 서버에서 삭제하는
+                    방식으로 <strong>노출 시간을 제한</strong>했습니다.
+                  </p>
+                </div>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-label">03 · 회고</span>
+              <div class="ps">
+                <div>
+                  <b>한계</b>
+                  <p>메모리 저장 방식은 서버를 재시작하면 토큰이 사라지고, 여러 서버로 확장할 수 없습니다.</p>
+                </div>
+                <div>
+                  <b>다음 선택</b>
+                  <p>Redis 같은 공용 저장소에 <strong>TTL</strong>과 함께 저장하는 구조를 적용하고 싶습니다.</p>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Backend Developer Portfolio</p>
+    <a href="#intro">맨 위로 ↑</a>
+  </footer>
+
+  <script>
+    // 스크롤 등장 효과
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = (el.closest('.intro') ? i * 90 : 0) + 'ms';
+      io.observe(el);
+    });
+
+    // 현재 섹션 내비게이션 강조
+    const links = document.querySelectorAll('[data-link]');
+    const so = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          links.forEach((l) => l.classList.toggle('active', l.dataset.link === e.target.id));
+        }
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('section[id]').forEach((s) => so.observe(s));
+  </script>
+</body>
+</html>
